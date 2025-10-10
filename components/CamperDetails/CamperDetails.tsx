@@ -1,0 +1,59 @@
+"use client";
+
+import { Camper } from "@/types/camper";
+import { Map, Star } from "lucide-react";
+import Image from "next/image";
+
+interface CamperDetailsProps {
+  data: Camper;
+}
+
+export default function CamperDetails({ data: camper }: CamperDetailsProps) {
+  return (
+    <div className="flex flex-col items-left mb-15">
+      <h3 className={"font-semibold text-2xl text-[var(--main)] mb-3"}>
+        {camper.name}
+      </h3>
+      <div
+        className={
+          "flex items-center text-[var(--main)] font-normal text-[16px] gap-4 mb-4 unde"
+        }
+      >
+        <span className="flex items-center gap-1">
+          <Star fill={"var(--rating)"} stroke="none" height={16} width={16} />
+          {`${camper.rating} (${camper.reviews.length} Reviews)`}
+        </span>
+        <span className="flex items-center gap-1">
+          <Map fill={"none"} stroke="var(--main)" size={20} />
+          {`${camper.location}`}
+        </span>
+      </div>
+      <div className={"flex gap-3 items-center mb-7"}>
+        <p
+          className={"font-semibold text-2xl text-[var(--main)] tracking-wide"}
+        >{`€${camper.price}.00`}</p>
+      </div>
+      <ul className="flex gap-12 mb-7">
+        {camper.gallery.map((photo, i) => {
+          return (
+            <li key={`${camper.name}_photo_${i}`}>
+              <div
+                className={"relative overflow-hidden rounded-[10px] h-78 w-73"}
+              >
+                <Image
+                  src={photo.original}
+                  alt={camper.description}
+                  className={"object-cover"}
+                  fill
+                />
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <p className={"font-normal text-base text-[var(--text)]"}>
+        {camper.description}
+      </p>
+    </div>
+  );
+}

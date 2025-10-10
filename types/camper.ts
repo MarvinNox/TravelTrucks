@@ -3,7 +3,7 @@ type GalleryImage = {
   original: string;
 };
 
-type Review = {
+export type Review = {
   reviewer_name: string;
   reviewer_rating: number;
   comment: string;

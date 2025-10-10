@@ -16,11 +16,11 @@ export default function Header({ className }: HeaderProps) {
 
   return (
     <header
-      className={`max-w-auto bg-[var(--inputs)] pl-16 py-7 items-center  ${
+      className={`max-w-auto bg-[var(--inputs)]  items-center  ${
         className ?? ""
       }`}
     >
-      <div className="container mx-auto flex justify-between">
+      <div className="container mx-auto flex justify-between pl-16 py-7">
         <Link
           href={"/"}
           className={"text-[var(--main)] text-[20px] font-bold"}
