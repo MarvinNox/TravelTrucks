@@ -1,10 +1,11 @@
 "use client";
 
+import CamperDetails from "@/components/CamperDetails/CamperDetails";
+import CamperDetailsTabs from "@/components/CamperDetailsTabs/CamperDetailsTabs";
+import { Spinner } from "@/components/ui/spinner";
 import { getCamperById } from "@/lib/api/api";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
-import CamperDetails from "@/components/CamperDetails/CamperDetails";
-import CamperDetailsTabs from "@/components/CamperDetailsTabs/CamperDetailsTabs";
 
 export default function CamperIdclient() {
   const { id } = useParams<{ id: string }>();
@@ -19,7 +20,12 @@ export default function CamperIdclient() {
     refetchOnMount: true,
   });
 
-  if (isLoading) return <p>Loading...</p>;
+  if (isLoading)
+    return (
+      <section className="container grid grid-rows-1 px-16 mx-auto flex-1">
+        <Spinner className="container mx-auto flex-1 size-14 stroke-[var(--button)]" />
+      </section>
+    );
   if (error || !camper) return <p>Something went wrong.</p>;
 
   return (

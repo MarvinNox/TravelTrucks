@@ -10,6 +10,8 @@ import {
 } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
 import { useRef } from "react";
+import { toast } from "sonner";
+import { CircleCheckBig } from "lucide-react";
 
 export default function CamperDetailsForm() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -27,10 +29,27 @@ export default function CamperDetailsForm() {
       comment: formData.get("comment")?.toString() || "",
     };
     formRef.current.reset();
-    console.log("Form data:", data);
+
+    toast("Your booking succesful!", {
+      icon: <CircleCheckBig size={20} stroke="var(--button)" />,
+      description: "We will contact you soon. Thanks!",
+      descriptionClassName: "!text-gray-500",
+      actionButtonStyle: {
+        backgroundColor: "var(--button)",
+        borderRadius: "50px",
+        paddingInline: "12px",
+      },
+      position: "top-center",
+      duration: 5000,
+      action: {
+        label: "Close",
+        onClick: () => console.log("Form data:", data),
+      },
+    });
   };
+
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className="w-full">
+    <form ref={formRef} onSubmit={handleSubmit} className="w-full text-red">
       <FieldSet>
         <FieldLegend>Book your campervan now</FieldLegend>
         <FieldDescription>
