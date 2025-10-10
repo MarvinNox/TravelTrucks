@@ -2,7 +2,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export default function Header() {
+interface HeaderProps {
+  className?: string;
+}
+
+export default function Header({ className }: HeaderProps) {
   const pathname = usePathname();
 
   const navItems = [
@@ -12,9 +16,9 @@ export default function Header() {
 
   return (
     <header
-      className={
-        "max-w-auto bg-[var(--inputs)] flex pl-16 py-7 items-center justify-between"
-      }
+      className={`max-w-auto bg-[var(--inputs)] flex pl-16 py-7 items-center justify-between ${
+        className ?? ""
+      }`}
     >
       <Link
         href={"/"}
@@ -26,7 +30,12 @@ export default function Header() {
       <nav aria-label="Main Navigation" className="mx-auto">
         <ul className="flex gap-8 text-base text-center font-medium">
           {navItems.map((item) => (
-            <li key={item.href}>
+            <li
+              key={item.href}
+              className={
+                "transform hover:scale-105 transition-transform duration-300"
+              }
+            >
               <Link
                 href={item.href}
                 className={`transition-colors ${
