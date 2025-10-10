@@ -11,45 +11,47 @@ export default function Header({ className }: HeaderProps) {
 
   const navItems = [
     { href: "/", label: "Home" },
-    { href: "/catalog", label: "Catalog" },
+    { href: "/campers", label: "Catalog" },
   ];
 
   return (
     <header
-      className={`max-w-auto bg-[var(--inputs)] flex pl-16 py-7 items-center justify-between ${
+      className={`max-w-auto bg-[var(--inputs)] pl-16 py-7 items-center  ${
         className ?? ""
       }`}
     >
-      <Link
-        href={"/"}
-        className={"text-[var(--main)] text-[20px] font-bold"}
-        aria-label="Home"
-      >
-        Travel<span className={"text-[var(--text)]"}>Trucks</span>
-      </Link>
-      <nav aria-label="Main Navigation" className="mx-auto">
-        <ul className="flex gap-8 text-base text-center font-medium">
-          {navItems.map((item) => (
-            <li
-              key={item.href}
-              className={
-                "transform hover:scale-105 transition-transform duration-300"
-              }
-            >
-              <Link
-                href={item.href}
-                className={`transition-colors ${
-                  pathname === item.href
-                    ? "text-[var(--button)] hover:text-[var(--button-hover)]"
-                    : "text-[var(--main)] hover:text-[var(--gray)]"
-                }`}
+      <div className="container mx-auto flex justify-between">
+        <Link
+          href={"/"}
+          className={"text-[var(--main)] text-[20px] font-bold"}
+          aria-label="Home"
+        >
+          Travel<span className={"text-[var(--text)]"}>Trucks</span>
+        </Link>
+        <nav aria-label="Main Navigation" className="mx-auto">
+          <ul className="flex gap-8 text-base text-center font-medium">
+            {navItems.map((item) => (
+              <li
+                key={item.href}
+                className={
+                  "transform hover:scale-105 transition-transform duration-300"
+                }
               >
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+                <Link
+                  href={item.href}
+                  className={`transition-colors ${
+                    pathname === item.href
+                      ? "text-[var(--button)] hover:text-[var(--button-hover)]"
+                      : "text-[var(--main)] hover:text-[var(--gray)]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
     </header>
   );
 }

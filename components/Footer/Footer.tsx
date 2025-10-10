@@ -14,8 +14,13 @@ export default function Footer({ className }: FooterProps) {
         @2025 TravelTrucks
       </p>
       <p className="mx-auto text-base font-normal text-[14px]">
-        Dev: Denys Tkachenko Contact me:&ensp;
-        <a href="mailto:sinedtex@gmail.com">sinedtex@gmail.com</a>
+        Denys Tkachenko:&ensp;
+        <a
+          href="mailto:sinedtex@gmail.com"
+          className={"text-[var(--button)] hover:text-[var(--button-hover)]"}
+        >
+          sinedtex@gmail.com
+        </a>
       </p>
     </footer>
   );

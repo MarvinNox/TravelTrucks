@@ -1,0 +1,85 @@
+import { create } from "zustand";
+import { persist, createJSONStorage } from "zustand/middleware";
+import { Camper } from "@/types/camper";
+import { getCampers } from "../api/api";
+
+type Filters = {
+  location?: string;
+  form?: string;
+  AC?: boolean;
+  kitchen?: boolean;
+  bathroom?: boolean;
+};
+
+type CamperStore = {
+  campers: Camper[];
+  filters: Filters;
+  favorites: string[];
+  setFilters: (filters: Filters) => void;
+  toggleFavorite: (id: string) => void;
+  filteredCampers: () => Camper[];
+  fetchCampers: () => Promise<void>;
+};
+
+export const useCamperStore = create<CamperStore>()(
+  persist(
+    (set, get) => ({
+      campers: [],
+      filters: {},
+      favorites: [],
+      setFilters: (filters) => set({ filters }),
+      toggleFavorite: (id) => {
+        const { favorites } = get();
+        if (favorites.includes(id)) {
+          set({ favorites: favorites.filter((favId) => favId !== id) });
+        } else {
+          set({ favorites: [...favorites, id] });
+        }
+      },
+      filteredCampers: () => {
+        const { campers, filters } = get();
+        return campers.filter((camper) => {
+          if (
+            filters.location &&
+            !camper.location
+              .toLowerCase()
+              .includes(filters.location.toLowerCase())
+          ) {
+            return false;
+          }
+          if (filters.form && camper.form !== filters.form) {
+            return false;
+          }
+          if (filters.AC !== undefined && camper.AC !== filters.AC) {
+            return false;
+          }
+          if (
+            filters.kitchen !== undefined &&
+            camper.kitchen !== filters.kitchen
+          ) {
+            return false;
+          }
+          if (
+            filters.bathroom !== undefined &&
+            camper.bathroom !== filters.bathroom
+          ) {
+            return false;
+          }
+          return true;
+        });
+      },
+      fetchCampers: async () => {
+        try {
+          set({ campers: (await getCampers()).items });
+        } catch (err) {
+          console.error("Failed to fetch campers data", err);
+        }
+      },
+    }),
+    {
+      name: "camper-storage",
+      storage: createJSONStorage(() => localStorage),
+      partialize: (state) => ({ favorites: state.favorites }),
+    }
+  )
+);
