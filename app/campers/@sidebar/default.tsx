@@ -14,10 +14,35 @@ import { Map } from "lucide-react";
 import { useState } from "react";
 
 export default function SidebarNotes() {
+  const [location, setLocation] = useState("");
   const [hasValue, setHasValue] = useState(false);
+  const [checkboxes, setCheckboxes] = useState<Record<string, boolean>>({});
+
+  const equipTags = ["ac", "automatic", "kitchen", "tv", "bathroom"];
+  const vehicleTags = ["van", "fully", "alcove"];
+
+  const onCheckboxChange = (id: string, checked: boolean) => {
+    setCheckboxes((prev) => ({
+      ...prev,
+      [id]: checked,
+    }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    const selected = Object.entries(checkboxes)
+      .filter(([_, checked]) => checked)
+      .map(([id]) => id);
+
+    console.log({
+      location,
+      selectedCheckboxes: selected,
+    });
+  };
 
   return (
-    <div className={"w-full"}>
+    <form onSubmit={handleSubmit} className={"w-full"}>
       <FieldSet>
         <FieldGroup className={"mb-8"}>
           <Field>
@@ -32,7 +57,10 @@ export default function SidebarNotes() {
                 id="location"
                 type="text"
                 placeholder="Kyiv, Ukraine"
-                onChange={(e) => setHasValue(e.target.value.length > 0)}
+                onChange={(e) => {
+                  setLocation(e.target.value);
+                  setHasValue(e.target.value.length > 0);
+                }}
                 className={
                   "bg-[var(--inputs)] pl-12 text-[var(--main)] border-none placeholder:text-[var(--gray)] placeholder:text-base placeholder:font-normal"
                 }
@@ -77,12 +105,16 @@ export default function SidebarNotes() {
         </FieldGroup>
         <FieldGroup className="mt-7">
           <Field>
-            <Button variant={"default"} className="max-w-[166px]">
+            <Button
+              type={"submit"}
+              variant={"default"}
+              className="max-w-[166px]"
+            >
               Search
             </Button>
           </Field>
         </FieldGroup>
       </FieldSet>
-    </div>
+    </form>
   );
 }

@@ -41,7 +41,7 @@ export default function CategoriesList({
       {transmission == "automatic" && (
         <li
           className={
-            "rounded-[100px] py-4 px-4.5 bg-[var(--badges)] flex items-center gap-2"
+            "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2"
           }
         >
           <Cog />
@@ -51,7 +51,7 @@ export default function CategoriesList({
       {AC && (
         <li
           className={
-            "rounded-[100px] py-4 px-4.5 bg-[var(--badges)] flex items-center gap-2"
+            "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2"
           }
         >
           <Wind />
@@ -60,7 +60,7 @@ export default function CategoriesList({
       )}
       <li
         className={
-          "rounded-[100px] py-4 px-4.5 bg-[var(--badges)] flex items-center gap-2 capitalize"
+          "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2 capitalize"
         }
       >
         <Fuel /> {engine}
@@ -68,7 +68,7 @@ export default function CategoriesList({
       {kitchen && (
         <li
           className={
-            "rounded-[100px] py-4 px-4.5 bg-[var(--badges)] flex items-center gap-2"
+            "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2"
           }
         >
           <Coffee />
@@ -78,7 +78,7 @@ export default function CategoriesList({
       {radio && (
         <li
           className={
-            "rounded-[100px] py-4 px-4.5 bg-[var(--badges)] flex items-center gap-2"
+            "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2"
           }
         >
           <Radio />
@@ -88,7 +88,7 @@ export default function CategoriesList({
       {bathroom && (
         <li
           className={
-            "rounded-[100px] py-4 px-4.5 bg-[var(--badges)] flex items-center gap-2"
+            "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2"
           }
         >
           <ShowerHead />
@@ -98,7 +98,7 @@ export default function CategoriesList({
       {refrigerator && (
         <li
           className={
-            "rounded-[100px] py-4 px-4.5 bg-[var(--badges)] flex items-center gap-2"
+            "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2"
           }
         >
           <Refrigerator />
@@ -108,7 +108,7 @@ export default function CategoriesList({
       {microwave && (
         <li
           className={
-            "rounded-[100px] py-4 px-4.5 bg-[var(--badges)] flex items-center gap-2"
+            "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2"
           }
         >
           <Microwave />
@@ -118,7 +118,7 @@ export default function CategoriesList({
       {gas && (
         <li
           className={
-            "rounded-[100px] py-4 px-4.5 bg-[var(--badges)] flex items-center gap-2"
+            "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2"
           }
         >
           <Heater />
@@ -128,7 +128,7 @@ export default function CategoriesList({
       {water && (
         <li
           className={
-            "rounded-[100px] py-4 px-4.5 bg-[var(--badges)] flex items-center gap-2"
+            "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2"
           }
         >
           <Droplets />

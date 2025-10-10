@@ -41,7 +41,9 @@ export default function Camperclient() {
                 </h3>
                 <div className={"flex gap-3 items-center"}>
                   <p
-                    className={"font-semibold text-2xl text-[var(--main)]"}
+                    className={
+                      "font-semibold text-2xl text-[var(--main)] tracking-wide"
+                    }
                   >{`€${camper.price}.00`}</p>
                   <Link href="/" className="group">
                     <Heart
