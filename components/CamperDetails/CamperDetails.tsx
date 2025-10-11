@@ -1,17 +1,32 @@
 "use client";
 
 import { Camper } from "@/types/camper";
-import { Map, Star } from "lucide-react";
+import { Map, MoveLeft, Star } from "lucide-react";
 import Image from "next/image";
+import { Button } from "../ui/button";
+import { useRouter } from "next/navigation";
+import { useCamperStore } from "@/lib/store/camperStore";
 
 interface CamperDetailsProps {
   data: Camper;
 }
 
 export default function CamperDetails({ data: camper }: CamperDetailsProps) {
+  const router = useRouter();
+  const { setFilters } = useCamperStore();
+
+  const handleBack = () => {
+    setFilters({});
+    router.replace("/campers");
+  };
+
   return (
     <div className="flex flex-col items-left mb-15">
-      <h3 className={"font-semibold text-2xl text-[var(--main)] mb-3"}>
+      <Button onClick={handleBack} variant={"outline"} className="w-48">
+        <MoveLeft />
+        Go back
+      </Button>
+      <h3 className={"font-semibold text-2xl text-[var(--main)] my-3"}>
         {camper.name}
       </h3>
       <div
