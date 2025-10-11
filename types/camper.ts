@@ -1,4 +1,4 @@
-import { iconMap } from "@/constants/camper";
+import { iconMap } from '@/constants/camper';
 
 type GalleryImage = {
   thumb: string;

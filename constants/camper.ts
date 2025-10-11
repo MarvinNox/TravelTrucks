@@ -7,7 +7,7 @@ import {
   Monitor,
   ShowerHead,
   Wind,
-} from "lucide-react";
+} from 'lucide-react';
 
 export const iconMap = {
   ac: Wind,

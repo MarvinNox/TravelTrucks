@@ -1,23 +1,21 @@
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 export default function Home() {
   return (
     <main className="flex-grow">
       <section
-        className={
-          "bg-[url('/hero.webp')] bg-cover bg-center h-full flex flex-col justify-center"
-        }
+        className={"flex h-full flex-col justify-center bg-[url('/hero.webp')] bg-cover bg-center"}
       >
-        <div className={"container pl-16 mx-auto"}>
-          <h1 className={"font-semibold text-5xl text-[var(--inputs)] mb-4"}>
+        <div className={'container mx-auto pl-16'}>
+          <h1 className={'mb-4 text-5xl font-semibold text-[var(--inputs)]'}>
             Campers of your dreams
           </h1>
-          <p className={"font-semibold text-2xl text-[var(--inputs)] pb-10"}>
+          <p className={'pb-10 text-2xl font-semibold text-[var(--inputs)]'}>
             You can find everything you want in our catalog
           </p>
-          <Button asChild variant={"default"} className={"py-4 px-12"}>
-            <Link href={"/campers"}>View Now</Link>
+          <Button asChild variant={'default'} className={'px-12 py-4'}>
+            <Link href={'/campers'}>View Now</Link>
           </Button>
         </div>
       </section>
