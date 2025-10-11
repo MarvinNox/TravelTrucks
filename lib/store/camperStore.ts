@@ -18,6 +18,8 @@ type CamperStore = {
   filters: Filters;
   favorites: string[];
   visibleCount: number;
+  isLoading: boolean;
+  setLoading: (loading: boolean) => void;
   setVisibleCount: (count: number) => void;
   setFilters: (filters: Filters) => void;
   toggleFavorite: (id: string) => void;
@@ -32,6 +34,8 @@ export const useCamperStore = create<CamperStore>()(
       filters: {},
       favorites: [],
       visibleCount: 5,
+      isLoading: false,
+      setLoading: (loading) => set({ isLoading: loading }),
       setVisibleCount: (count) => set({ visibleCount: count }),
       setFilters: (filters) => set({ filters }),
       toggleFavorite: (id) => {
@@ -86,10 +90,13 @@ export const useCamperStore = create<CamperStore>()(
         });
       },
       fetchCampers: async () => {
+        set({ isLoading: true });
         try {
           set({ campers: (await getCampers()).items });
         } catch (err) {
           console.error("Failed to fetch campers data", err);
+        } finally {
+          set({ isLoading: false });
         }
       },
     }),

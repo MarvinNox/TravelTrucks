@@ -1,18 +1,36 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import CategoriesList from "../CategoriesList/CategoriesList";
+import Loader from "../Loader/Loader";
 import { Button } from "@/components/ui/button";
 import { truncateText } from "@/lib/utils";
 import { Heart, Map, Star } from "lucide-react";
-import CategoriesList from "../CategoriesList/CategoriesList";
 import { useCamperStore } from "@/lib/store/camperStore";
 
 export default function CampersList() {
-  const { filteredCampers, visibleCount, setVisibleCount } = useCamperStore();
+  const {
+    filteredCampers,
+    visibleCount,
+    setVisibleCount,
+    isLoading,
+    favorites,
+    toggleFavorite,
+  } = useCamperStore();
+
+  if (isLoading) return <Loader />;
 
   const data = filteredCampers();
   const visibleCampers = data.slice(0, visibleCount);
   const hasMore = visibleCount < data.length;
+
+  if (data.length === 0) {
+    return (
+      <div className="text-center py-10 text-[var(--gray)]">
+        <p>No campers found matching your filters.</p>
+      </div>
+    );
+  }
 
   const loadMore = () => setVisibleCount(visibleCount + 5);
 
@@ -20,6 +38,8 @@ export default function CampersList() {
     <>
       <ul className={"flex flex-col gap-8 mb-10"}>
         {visibleCampers.map((camper, i) => {
+          const isFavorite = favorites.includes(camper.id);
+
           return (
             <li
               key={`list_item_${i}`}
@@ -31,8 +51,8 @@ export default function CampersList() {
                 <Image
                   src={camper.gallery[0].thumb}
                   alt={camper.name}
-                  fill
                   className={"object-cover"}
+                  fill
                 />
               </div>
               <div className={"flex flex-col"}>
@@ -46,13 +66,22 @@ export default function CampersList() {
                         "font-semibold text-2xl text-[var(--main)] tracking-wide"
                       }
                     >{`€${camper.price}.00`}</p>
-                    <Link href="/" className="group">
+                    <Button
+                      variant={"ghost"}
+                      type="button"
+                      onClick={() => toggleFavorite(camper.id)}
+                      className="group cursor-pointer"
+                    >
                       <Heart
                         width={24}
                         height={21}
-                        className="stroke-[var(--main)] group-hover:stroke-[var(--button)] transition-colors"
+                        className={`transition-colors ${
+                          isFavorite
+                            ? "fill-[var(--button)] stroke-[var(--button)]"
+                            : "stroke-[var(--main)] group-hover:stroke-[var(--button)]"
+                        }`}
                       />
-                    </Link>
+                    </Button>
                   </div>
                 </div>
                 <div
