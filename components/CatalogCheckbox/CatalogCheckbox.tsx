@@ -2,44 +2,27 @@
 
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field } from "@/components/ui/field";
-import {
-  Coffee,
-  Grid3x3,
-  LayoutGrid,
-  LayoutPanelLeft,
-  Cog,
-  Monitor,
-  ShowerHead,
-  Wind,
-} from "lucide-react";
-import { useState } from "react";
-
-const iconMap = {
-  ac: Wind,
-  automatic: Cog,
-  kitchen: Coffee,
-  tv: Monitor,
-  bathroom: ShowerHead,
-  van: LayoutPanelLeft,
-  full: LayoutGrid,
-  alcove: Grid3x3,
-} as const;
-
-type IconKey = keyof typeof iconMap;
+import { iconMap } from "@/constants/camper";
+import { IconKey } from "@/types/camper";
 
 interface CustomCheckboxProps {
   id: IconKey;
   label: string;
+  checked: boolean;
+  onChange: (id: IconKey, checked: boolean) => void;
 }
 
-export default function CatalogCheckbox({ id, label }: CustomCheckboxProps) {
+export default function CatalogCheckbox({
+  id,
+  label,
+  checked,
+  onChange,
+}: CustomCheckboxProps) {
   const IconComponent = iconMap[id];
-
-  const [checked, setChecked] = useState<boolean>(false);
 
   const handleChange = (checked: boolean | "indeterminate" | undefined) => {
     if (typeof checked === "boolean") {
-      setChecked(checked);
+      onChange(id, checked);
     }
   };
 

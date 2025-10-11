@@ -5,10 +5,12 @@ import { getCampers } from "../api/api";
 
 type Filters = {
   location?: string;
+  transmission?: string;
   form?: string;
-  AC?: boolean;
+  ac?: boolean;
   kitchen?: boolean;
   bathroom?: boolean;
+  tv?: boolean;
 };
 
 type CamperStore = {
@@ -50,13 +52,24 @@ export const useCamperStore = create<CamperStore>()(
           if (filters.form && camper.form !== filters.form) {
             return false;
           }
-          if (filters.AC !== undefined && camper.AC !== filters.AC) {
+          if (filters.ac !== undefined && camper.AC !== filters.ac) {
             return false;
           }
+          if (
+            filters.transmission &&
+            camper.transmission?.toLowerCase() !==
+              filters.transmission.toLowerCase()
+          ) {
+            return false;
+          }
+
           if (
             filters.kitchen !== undefined &&
             camper.kitchen !== filters.kitchen
           ) {
+            return false;
+          }
+          if (filters.tv !== undefined && camper.TV !== filters.tv) {
             return false;
           }
           if (

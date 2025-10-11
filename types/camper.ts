@@ -1,3 +1,5 @@
+import { iconMap } from "@/constants/camper";
+
 type GalleryImage = {
   thumb: string;
   original: string;
@@ -47,3 +49,5 @@ export type Category = {
   label: string;
   capitalize?: boolean;
 };
+
+export type IconKey = keyof typeof iconMap;

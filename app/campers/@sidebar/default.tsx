@@ -10,35 +10,64 @@ import {
   FieldSet,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { useCamperStore } from "@/lib/store/camperStore";
+import { IconKey } from "@/types/camper";
 import { Map } from "lucide-react";
 import { useState } from "react";
 
 export default function SidebarNotes() {
   const [location, setLocation] = useState("");
   const [hasValue, setHasValue] = useState(false);
-  const [checkboxes, setCheckboxes] = useState<Record<string, boolean>>({});
+  const [checkboxes, setCheckboxes] = useState<
+    Partial<Record<IconKey, boolean>>
+  >({});
+  const { setFilters, filters } = useCamperStore();
 
-  const equipTags = ["ac", "automatic", "kitchen", "tv", "bathroom"];
-  const vehicleTags = ["van", "fully", "alcove"];
+  const equipTags: IconKey[] = ["ac", "automatic", "kitchen", "tv", "bathroom"];
+  const vehicleTags: IconKey[] = ["van", "full", "alcove"];
 
-  const onCheckboxChange = (id: string, checked: boolean) => {
-    setCheckboxes((prev) => ({
-      ...prev,
-      [id]: checked,
-    }));
+  const onCheckboxChange = (id: IconKey, checked: boolean) => {
+    setCheckboxes((prev) => {
+      if (vehicleTags.includes(id) && checked) {
+        const newState = { ...prev };
+        vehicleTags.forEach((tag) => {
+          newState[tag] = tag === id;
+        });
+        return newState;
+      } else {
+        return { ...prev, [id]: checked };
+      }
+    });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const selected = Object.entries(checkboxes)
-      .filter(([_, checked]) => checked)
-      .map(([id]) => id);
+    const transmissionKey: IconKey = "automatic";
 
-    console.log({
-      location,
-      selectedCheckboxes: selected,
-    });
+    const selectedKeys = (Object.keys(checkboxes) as IconKey[]).filter(
+      (key) => checkboxes[key]
+    );
+
+    const formValue = selectedKeys.find((key) => vehicleTags.includes(key));
+    const transmissionValue = selectedKeys.includes(transmissionKey)
+      ? "automatic"
+      : undefined;
+    const otherFilters = selectedKeys.reduce((acc, key) => {
+      if (key !== transmissionKey && !vehicleTags.includes(key)) {
+        acc[key] = true;
+      }
+      return acc;
+    }, {} as Record<string, boolean>);
+
+    const result = {
+      ...(location ? { location } : {}),
+      ...(formValue ? { form: formValue } : {}),
+      ...(transmissionValue ? { transmission: transmissionValue } : {}),
+      ...otherFilters,
+    };
+
+    setFilters(result);
   };
 
   return (
@@ -84,11 +113,15 @@ export default function SidebarNotes() {
           </FieldDescription>
           <FieldSeparator />
           <div className="flex flex-row flex-wrap gap-3">
-            <CatalogCheckbox id="ac" label="AC" />
-            <CatalogCheckbox id="automatic" label="Automatic" />
-            <CatalogCheckbox id="kitchen" label="Kitchen" />
-            <CatalogCheckbox id="tv" label="TV" />
-            <CatalogCheckbox id="bathroom" label="Bathroom" />
+            {equipTags.map((tag) => (
+              <CatalogCheckbox
+                key={tag}
+                id={tag}
+                label={tag.charAt(0).toUpperCase() + tag.slice(1)}
+                checked={checkboxes[tag] || false}
+                onChange={onCheckboxChange}
+              />
+            ))}
           </div>
         </FieldGroup>
 
@@ -98,9 +131,15 @@ export default function SidebarNotes() {
           </FieldDescription>
           <FieldSeparator />
           <div className="flex flex-row flex-wrap gap-3">
-            <CatalogCheckbox id="van" label="Van" />
-            <CatalogCheckbox id="full" label="Full" />
-            <CatalogCheckbox id="alcove" label="Alcove" />
+            {vehicleTags.map((tag) => (
+              <CatalogCheckbox
+                key={tag}
+                id={tag}
+                label={tag.charAt(0).toUpperCase() + tag.slice(1)}
+                checked={checkboxes[tag] || false}
+                onChange={onCheckboxChange}
+              />
+            ))}
           </div>
         </FieldGroup>
         <FieldGroup className="mt-7">
