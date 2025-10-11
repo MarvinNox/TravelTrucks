@@ -27,7 +27,13 @@ export default function CatalogCheckbox({ id, label, checked, onChange }: Custom
         htmlFor={id}
         className={`flex h-[96px] w-[112px] cursor-pointer flex-col items-center justify-center rounded-[12px] border select-none ${checked ? 'border-[var(--button)]' : 'border-[var(--gray-light)]'}`}
       >
-        <Checkbox id={id} checked={checked} onCheckedChange={handleChange} className="hidden" />
+        <Checkbox
+          id={id}
+          name="filter"
+          checked={checked}
+          onCheckedChange={handleChange}
+          className="hidden"
+        />
         <IconComponent
           className={`mb-2 h-8 w-8 ${checked ? 'text-[var(--button)]' : 'text-[var(--main)]'}`}
         />

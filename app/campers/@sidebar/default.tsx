@@ -112,7 +112,9 @@ export default function SidebarNotes() {
           </Field>
         </FieldGroup>
         <FieldGroup className="flex w-full flex-wrap gap-4">
-          <FieldLabel className="mb-2 text-base font-medium text-[var(--text)]">Filters</FieldLabel>
+          <FieldDescription className="mb-2 text-base font-medium text-[var(--text)]">
+            Filters
+          </FieldDescription>
           <FieldDescription className="mb-2 text-[20px] font-semibold text-[var(--main)]">
             Vehicle equipment
           </FieldDescription>
