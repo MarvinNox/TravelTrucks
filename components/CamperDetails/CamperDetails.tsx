@@ -55,6 +55,8 @@ export default function CamperDetails({ data: camper }: CamperDetailsProps) {
                   alt={camper.description}
                   className={'object-cover'}
                   fill
+                  sizes="(max-width: 640px) 100vw, 292px"
+                  priority
                 />
               </div>
             </li>

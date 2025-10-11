@@ -47,6 +47,8 @@ export default function CampersList() {
                   alt={camper.name}
                   className={'object-cover'}
                   fill
+                  sizes="(max-width: 640px) 100vw, 292px"
+                  priority
                 />
               </div>
               <div className={'flex flex-col'}>

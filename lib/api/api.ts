@@ -7,12 +7,10 @@ export const api = axios.create({
 
 export const getCampers = async () => {
   const { data } = await api.get<FetchCampersHTTPSResponse>('/campers', {});
-
   return data;
 };
 
 export const getCamperById = async (id: string) => {
   const { data } = await api.get<Camper>(`/campers/${id}`, {});
-
   return data;
 };

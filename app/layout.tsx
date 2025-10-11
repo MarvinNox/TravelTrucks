@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
-import './globals.css';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import TanStackProvider from '@/components/TanStackProvider/TanStackProvider';
 import { Toaster } from '@/components/ui/sonner';
+import { baseMetadata } from '@/lib/metadata';
+import './globals.css';
 
 const interFont = Inter({
   variable: '--font-inter',
@@ -13,10 +13,7 @@ const interFont = Inter({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: 'Travel Trucks',
-  description: 'A Simple app to search camper for your travels!',
-};
+export const metadata = baseMetadata;
 
 export default function RootLayout({
   children,
