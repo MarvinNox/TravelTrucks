@@ -35,7 +35,7 @@ export default function CamperDetailsTabs({ data: camper }: CamperDetailsTabs) {
       </TabsContent>
       <TabsContent value="reviews">
         <div className="grid grid-cols-2 gap-10">
-          <div className="border rounded-[10px] min-h-147 py-11 px-20 flex flex-col justify-between">
+          <div className="rounded-[10px] min-h-147 py-11 px-20 flex flex-col justify-between">
             <CamperReviews data={camper.reviews} />
           </div>
           <div className="border border-[var(--gray-light)] rounded-[10px] min-h-147 py-11 px-20">

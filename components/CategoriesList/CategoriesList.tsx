@@ -1,4 +1,4 @@
-import { Camper } from "@/types/camper";
+import { Camper, Category } from "@/types/camper";
 import {
   Coffee,
   Cog,
@@ -17,6 +17,9 @@ interface CategoriesListProps {
   className?: string;
 }
 
+const commonItemStyles =
+  "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2";
+
 export default function CategoriesList({
   className,
   data: {
@@ -32,109 +35,34 @@ export default function CategoriesList({
     bathroom,
   },
 }: CategoriesListProps) {
+  const categories = [
+    transmission === "automatic" && { icon: <Cog />, label: "Automatic" },
+    AC && { icon: <Wind />, label: "AC" },
+    { icon: <Fuel />, label: engine, capitalize: true },
+    kitchen && { icon: <Coffee />, label: "Kitchen" },
+    radio && { icon: <Radio />, label: "Radio" },
+    bathroom && { icon: <ShowerHead />, label: "Bathroom" },
+    refrigerator && { icon: <Refrigerator />, label: "Refrigerator" },
+    microwave && { icon: <Microwave />, label: "Microwave" },
+    gas && { icon: <Heater />, label: "Gas" },
+    water && { icon: <Droplets />, label: "Water" },
+  ].filter(Boolean) as Category[];
+
   return (
     <ul
       className={`flex flex-wrap gap-2 text-[var(--main)] font-medium text-[16px] text-center mb-6 ${
         className ?? ""
       }`}
     >
-      {transmission == "automatic" && (
+      {categories.map(({ icon, label, capitalize }, idx) => (
         <li
-          className={
-            "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2"
-          }
+          key={idx}
+          className={`${commonItemStyles} ${capitalize ? "capitalize" : ""}`}
         >
-          <Cog />
-          Automatic
+          {icon}
+          {label}
         </li>
-      )}
-      {AC && (
-        <li
-          className={
-            "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2"
-          }
-        >
-          <Wind />
-          AC
-        </li>
-      )}
-      <li
-        className={
-          "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2 capitalize"
-        }
-      >
-        <Fuel /> {engine}
-      </li>
-      {kitchen && (
-        <li
-          className={
-            "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2"
-          }
-        >
-          <Coffee />
-          Kitchen
-        </li>
-      )}
-      {radio && (
-        <li
-          className={
-            "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2"
-          }
-        >
-          <Radio />
-          Radio
-        </li>
-      )}
-      {bathroom && (
-        <li
-          className={
-            "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2"
-          }
-        >
-          <ShowerHead />
-          Bathroom
-        </li>
-      )}
-      {refrigerator && (
-        <li
-          className={
-            "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2"
-          }
-        >
-          <Refrigerator />
-          Refrigerator
-        </li>
-      )}
-      {microwave && (
-        <li
-          className={
-            "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2"
-          }
-        >
-          <Microwave />
-          Microwave
-        </li>
-      )}
-      {gas && (
-        <li
-          className={
-            "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2"
-          }
-        >
-          <Heater />
-          Gas
-        </li>
-      )}
-      {water && (
-        <li
-          className={
-            "rounded-[100px] py-4 px-4.5 bg-gray-200 flex items-center gap-2"
-          }
-        >
-          <Droplets />
-          Water
-        </li>
-      )}
+      ))}
     </ul>
   );
 }

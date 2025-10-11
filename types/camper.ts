@@ -41,3 +41,9 @@ export interface FetchCampersHTTPSResponse {
   total: number;
   items: Camper[];
 }
+
+export type Category = {
+  icon: React.ReactNode;
+  label: string;
+  capitalize?: boolean;
+};
