@@ -29,10 +29,18 @@ export default function CamperDetailsTabs({ data: camper }: CamperDetailsTabs) {
     <Tabs value={tab} onValueChange={setTab} className="mb-15 gap-0">
       <div className="mb-11 w-auto border-b">
         <TabsList className="text-x m-0 mb-6 gap-10 bg-transparent p-0">
-          <TabsTrigger value="features" className="">
+          <TabsTrigger
+            value="features"
+            className="transition-transform hover:scale-103 active:scale-101"
+          >
             Features
           </TabsTrigger>
-          <TabsTrigger value="reviews">Reviews</TabsTrigger>
+          <TabsTrigger
+            value="reviews"
+            className="transition-transform hover:scale-103 active:scale-101"
+          >
+            Reviews
+          </TabsTrigger>
         </TabsList>
       </div>
       <TabsContent value="features">

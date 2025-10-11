@@ -25,7 +25,9 @@ export default function Header({ className }: HeaderProps) {
             {navItems.map((item) => (
               <li
                 key={item.href}
-                className={'transform transition-transform duration-300 hover:scale-105'}
+                className={
+                  'transform transition-transform duration-200 hover:scale-102 active:scale-101'
+                }
               >
                 <Link
                   href={item.href}

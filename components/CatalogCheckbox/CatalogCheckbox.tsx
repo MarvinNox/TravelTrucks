@@ -25,7 +25,7 @@ export default function CatalogCheckbox({ id, label, checked, onChange }: Custom
     <Field className="w-[112px]">
       <label
         htmlFor={id}
-        className={`flex h-[96px] w-[112px] cursor-pointer flex-col items-center justify-center rounded-[12px] border select-none ${checked ? 'border-[var(--button)]' : 'border-[var(--gray-light)]'}`}
+        className={`flex h-[96px] w-[112px] cursor-pointer flex-col items-center justify-center rounded-[12px] border transition-colors duration-300 select-none hover:scale-103 hover:border-[var(--button-hover)] active:scale-101 ${checked ? 'border-[var(--button)]' : 'border-[var(--gray-light)]'}`}
       >
         <Checkbox
           id={id}

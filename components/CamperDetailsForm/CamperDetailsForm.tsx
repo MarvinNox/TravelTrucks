@@ -104,7 +104,7 @@ export default function CamperDetailsForm() {
             />
           </Field>
           <Field>
-            <Button type="submit" variant={'default'} className="">
+            <Button type="submit" variant={'default'} className="!mx-auto max-w-40">
               Send
             </Button>
           </Field>
