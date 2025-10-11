@@ -3,12 +3,16 @@
 import { Input } from '@/components/ui/input';
 import { Field, FieldDescription, FieldGroup, FieldLegend, FieldSet } from '@/components/ui/field';
 import { Button } from '@/components/ui/button';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { CircleCheckBig } from 'lucide-react';
+import { CalendarIcon, CircleCheckBig } from 'lucide-react';
+import { Calendar } from '@/components/ui/calendar';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { format } from 'date-fns';
 
 export default function CamperDetailsForm() {
   const formRef = useRef<HTMLFormElement>(null);
+  const [date, setDate] = useState<Date | undefined>(undefined);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,13 +72,28 @@ export default function CamperDetailsForm() {
             />
           </Field>
           <Field>
-            <Input
-              id="booking"
-              name="booking"
-              required
-              placeholder="Booking date*"
-              className="min-h-[60px] rounded-[12px] border-none bg-[var(--inputs)]"
-            />
+            <input type="hidden" name="booking" value={date ? date.toISOString() : ''} />
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  variant="outline"
+                  id="booking"
+                  data-empty={!date}
+                  className="data-[empty=true]:text-muted-foreground min-h-[60px] w-auto justify-start rounded-[12px] border-none bg-[var(--inputs)] text-left font-normal hover:scale-none"
+                >
+                  <CalendarIcon />
+                  {date ? format(date, 'PPP') : <span>Pick a date</span>}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0">
+                <Calendar
+                  mode="single"
+                  selected={date}
+                  onSelect={setDate}
+                  className="rounded-[6px] border border-[var(--text)]"
+                />
+              </PopoverContent>
+            </Popover>
           </Field>
           <Field>
             <Input
