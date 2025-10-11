@@ -3,9 +3,13 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <main>
-      <section className={"bg-[url('/hero.webp')] bg-cover bg-center"}>
-        <div className={"container py-[260px] pl-16"}>
+    <main className="flex-grow">
+      <section
+        className={
+          "bg-[url('/hero.webp')] bg-cover bg-center h-full flex flex-col justify-center"
+        }
+      >
+        <div className={"container pl-16 mx-auto"}>
           <h1 className={"font-semibold text-5xl text-[var(--inputs)] mb-4"}>
             Campers of your dreams
           </h1>

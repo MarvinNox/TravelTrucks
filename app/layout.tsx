@@ -24,8 +24,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${interFont.variable} antialiased`}>
+    <html lang="en" className="h-full">
+      <body
+        className={`${interFont.variable} antialiased h-full flex flex-col m-0`}
+      >
         <TanStackProvider>
           <Header />
           {children}

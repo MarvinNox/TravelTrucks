@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Button } from "../ui/button";
 import { useRouter } from "next/navigation";
 import { useCamperStore } from "@/lib/store/camperStore";
+import Link from "next/link";
 
 interface CamperDetailsProps {
   data: Camper;
@@ -34,10 +35,13 @@ export default function CamperDetails({ data: camper }: CamperDetailsProps) {
           "flex items-center text-[var(--main)] font-normal text-[16px] gap-4 mb-4 unde"
         }
       >
-        <span className="flex items-center gap-1">
+        <Link
+          href={`#reviews`}
+          className="flex items-center gap-1 underline underline-offset-4"
+        >
           <Star fill={"var(--rating)"} stroke="none" height={16} width={16} />
           {`${camper.rating} (${camper.reviews.length} Reviews)`}
-        </span>
+        </Link>
         <span className="flex items-center gap-1">
           <Map fill={"none"} stroke="var(--main)" size={20} />
           {`${camper.location}`}
