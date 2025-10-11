@@ -17,6 +17,8 @@ type CamperStore = {
   campers: Camper[];
   filters: Filters;
   favorites: string[];
+  visibleCount: number;
+  setVisibleCount: (count: number) => void;
   setFilters: (filters: Filters) => void;
   toggleFavorite: (id: string) => void;
   filteredCampers: () => Camper[];
@@ -29,6 +31,8 @@ export const useCamperStore = create<CamperStore>()(
       campers: [],
       filters: {},
       favorites: [],
+      visibleCount: 5,
+      setVisibleCount: (count) => set({ visibleCount: count }),
       setFilters: (filters) => set({ filters }),
       toggleFavorite: (id) => {
         const { favorites } = get();

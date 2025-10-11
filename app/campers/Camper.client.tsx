@@ -5,13 +5,11 @@ import { useCamperStore } from "@/lib/store/camperStore";
 import { useEffect } from "react";
 
 export default function Camperclient() {
-  const { campers, filters, fetchCampers, filteredCampers } = useCamperStore();
+  const { fetchCampers } = useCamperStore();
 
   useEffect(() => {
     fetchCampers();
   }, [fetchCampers]);
 
-  const filtered = filteredCampers();
-
-  return <CampersList data={filtered} />;
+  return <CampersList />;
 }

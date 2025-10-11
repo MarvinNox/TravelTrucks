@@ -22,7 +22,7 @@ export default function RootLayout({ children, sidebar }: Props) {
       }
     >
       <aside className={""}>{sidebar}</aside>
-      <section className={""}>{children}</section>
+      <section className={"flex flex-col"}>{children}</section>
     </main>
   );
 }

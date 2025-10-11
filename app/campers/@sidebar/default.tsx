@@ -12,7 +12,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { useCamperStore } from "@/lib/store/camperStore";
 import { IconKey } from "@/types/camper";
-import { Map } from "lucide-react";
+import { CircleX, Map } from "lucide-react";
 import { useState } from "react";
 
 export default function SidebarNotes() {
@@ -21,7 +21,7 @@ export default function SidebarNotes() {
   const [checkboxes, setCheckboxes] = useState<
     Partial<Record<IconKey, boolean>>
   >({});
-  const { setFilters, filters } = useCamperStore();
+  const { setFilters, setVisibleCount } = useCamperStore();
 
   const equipTags: IconKey[] = ["ac", "automatic", "kitchen", "tv", "bathroom"];
   const vehicleTags: IconKey[] = ["van", "full", "alcove"];
@@ -66,7 +66,7 @@ export default function SidebarNotes() {
       ...(transmissionValue ? { transmission: transmissionValue } : {}),
       ...otherFilters,
     };
-
+    setVisibleCount(5);
     setFilters(result);
   };
 
@@ -85,6 +85,7 @@ export default function SidebarNotes() {
               <Input
                 id="location"
                 type="text"
+                value={location}
                 placeholder="Kyiv, Ukraine"
                 onChange={(e) => {
                   setLocation(e.target.value);
@@ -101,6 +102,20 @@ export default function SidebarNotes() {
                   "absolute left-4.5 top-1/2 -translate-y-1/2 transition-colors"
                 }
               />
+              <Button
+                type="button"
+                variant={"ghost"}
+                className={`absolute right-0 top-1/2 -translate-y-1/2 transition-all ${
+                  hasValue ? "cursor-pointer" : ""
+                }`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setLocation("");
+                  setHasValue(false);
+                }}
+              >
+                <CircleX stroke={hasValue ? "var(--main)" : "transparent"} />
+              </Button>
             </div>
           </Field>
         </FieldGroup>
